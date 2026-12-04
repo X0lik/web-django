@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+{% block title %}Видео — Мир ИИ{% endblock %}
+{% block content %}
+<h1>ИИ в движении</h1>
+<p>Две короткие анимации о том, как работают алгоритмы. Каждая — 12 секунд, без звука.</p>
+<div class="video-grid">
+    <article class="video-card">
+        <h2>Как обучается модель</h2>
+        <p>Линия постепенно приближается к точкам данных: модель уменьшает ошибку предсказаний.</p>
+        <video controls playsinline preload="metadata" poster="{{ MEDIA_URL }}videos/learning-poster.jpg" aria-label="Как обучается модель">
+            <source src="{{ MEDIA_URL }}videos/learning.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео. <a href="{{ MEDIA_URL }}videos/learning.mp4">Скачать MP4</a>
+        </video>
+    </article>
+</div>
+{% endblock %}

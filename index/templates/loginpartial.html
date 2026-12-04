@@ -1,0 +1,20 @@
+{% if user.is_authenticated %}
+    <span>Здравствуйте, {{ user.username }}!</span>
+    <div class="account-actions">
+    {% if user.is_staff %}
+    <a class="admin-button" href="{% url 'admin:index' %}" aria-label="Администрирование" title="Администрирование">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 4 6v6c0 4 8 9 8 9s8-5 8-9V6l-8-3Z"/>
+            <path d="m9 12 2 2 4-4"/>
+        </svg>
+    </a>
+    {% endif %}
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Выйти</button>
+    </form>
+    </div>
+{% else %}
+    <a href="{% url 'registration' %}">Регистрация</a>
+    <a href="{% url 'login' %}">Войти</a>
+{% endif %}

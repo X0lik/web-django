@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}
+{% block title %}Регистрация пользователя{% endblock %}
+{% block content %}
+<h1>Регистрация пользователя</h1>
+<form method="post" class="account-form">
+    {% csrf_token %}
+    {{ regform.as_p }}
+    <button type="submit">Зарегистрироваться</button>
+</form>
+{% endblock %}

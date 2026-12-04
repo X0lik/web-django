@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Мир искусственного интеллекта{% endblock %}</title>
+    {% block framework_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'style/site.css' %}">
+    {% block page_css %}{% endblock %}
+    <link rel="icon" href="{% static 'assets/favicon.png' %}" type="image/png">
+    <script src="{% static 'scripts/jquery-3.7.1.min.js' %}"></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    {% block header %}
+    <header class="site-header">
+        <nav aria-label="Главное меню">
+            <a class="brand" href="{% url 'index' %}">Мир ИИ<span aria-hidden="true"></span></a>
+            <div class="nav-links">
+            <a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}>Главная</a>
+            <a href="{% url 'blog' %}" {% if request.resolver_match.url_name == 'blog' or request.resolver_match.url_name == 'blogpost' %}aria-current="page"{% endif %}>Блог</a>
+            <a href="{% url 'videopost' %}" {% if request.resolver_match.url_name == 'videopost' %}aria-current="page"{% endif %}>Видео</a>
+            {% if user.is_superuser %}<a href="{% url 'newpost' %}" {% if request.resolver_match.url_name == 'newpost' %}aria-current="page"{% endif %}>Добавить статью</a>{% endif %}
+            <a href="{% url 'links' %}" {% if request.resolver_match.url_name == 'links' %}aria-current="page"{% endif %}>Полезные ресурсы</a>
+            <a href="{% url 'pool' %}" {% if request.resolver_match.url_name == 'pool' or request.resolver_match.url_name == 'feedback' %}aria-current="page"{% endif %}>Обратная связь</a>
+            </div>
+            <div class="account-nav">{% include 'loginpartial.html' %}</div>
+        </nav>
+    </header>
+    {% endblock %}
+    {% block main %}
+    <main>{% block content %}{% endblock %}</main>
+    {% endblock %}
+    {% block footer %}
+    <footer class="site-footer">Мир ИИ - Об искусственном интеллекте простыми словами</footer>
+    {% endblock %}
+{% block page_scripts %}{% endblock %}
+</body>
+</html>

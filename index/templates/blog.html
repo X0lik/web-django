@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}
+{% block title %}Блог об искусственном интеллекте{% endblock %}
+{% block content %}
+<h1>Блог об ИИ</h1>
+<p>Машинное обучение, компьютерное зрение и работа с текстом — простыми словами.</p>
+<div class="post-feed">
+    {% for post in posts %}
+    <article class="post-card" aria-labelledby="post-{{ post.pk }}">
+        <time class="post-date" datetime="{{ post.posted|date:'c' }}">{{ post.posted|date:'j E Y' }}</time>
+        <h2 id="post-{{ post.pk }}"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+        <p>{{ post.description }}</p>
+        <a class="read-more" href="{{ post.get_absolute_url }}" aria-label="Читать далее: {{ post.title }}">Читать далее <span aria-hidden="true">→</span></a>
+    </article>
+    {% empty %}
+    <p class="link-block">Статей пока нет. Загляните позже.</p>
+    {% endfor %}
+</div>
+{% endblock %}

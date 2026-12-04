@@ -1,0 +1,99 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %}Мир ИИ — Главная{% endblock %}
+{% block framework_css %}<link rel="stylesheet" href="{% static 'style/bootstrap.min.css' %}">{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'style/home.css' %}">{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block header %}
+<header class="home-header">
+    <div class="container-xxl">
+        <div class="row g-0 align-items-stretch">
+            <div class="col-12 col-xl-2 home-brand"><a href="{% url 'index' %}">Мир ИИ<span>.</span></a></div>
+            <div class="col-12 col-xl-10 home-menu">
+                <nav aria-label="Главное меню">
+                    <div class="nav-links">
+                        <a href="{% url 'index' %}" aria-current="page">Главная</a>
+                        <a href="{% url 'blog' %}">Блог</a>
+                        <a href="{% url 'videopost' %}">Видео</a>
+                        {% if user.is_superuser %}<a href="{% url 'newpost' %}">Добавить статью</a>{% endif %}
+                        <a href="{% url 'links' %}">Ресурсы</a>
+                        <a href="{% url 'pool' %}">Обратная связь</a>
+                    </div>
+                    <div class="account-nav">{% include 'loginpartial.html' %}</div>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+{% endblock %}
+{% block main %}
+<main class="home-main">
+    <section class="home-hero" aria-labelledby="hero-title">
+        <div class="container-xxl py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <p class="eyebrow">Технологии · Идеи · Практика</p>
+                    <h1 id="hero-title" class="display-4">Мир искусственного<br>интеллекта</h1>
+                    <p class="lead">Как машины учатся, распознают изображения и понимают язык. Знакомимся с технологиями, которые меняют наш мир.</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a class="btn btn-primary px-4 py-3" href="{% url 'blog' %}">Читать блог <span aria-hidden="true">↗</span></a>
+                        <a class="btn btn-outline-secondary px-4 py-3" href="{% url 'videopost' %}">Смотреть видео</a>
+                    </div>
+                </div>
+                <div class="col-lg-5"><img class="img-fluid hero-image" src="{% static 'assets/ai.jpg' %}" alt="Иллюстрация искусственного интеллекта" width="640" height="427"></div>
+            </div>
+        </div>
+    </section>
+    <section class="container-xxl pt-5" aria-label="Направления искусственного интеллекта">
+        <div id="myCarousel" class="carousel slide home-carousel" data-bs-ride="carousel" data-bs-interval="2000" role="region" aria-roledescription="карусель" aria-label="Узнайте больше об ИИ">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Машинное обучение"></button>
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Компьютерное зрение"></button>
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Обработка языка"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{% static 'content/banner-learning.jpg' %}" width="1440" height="600" alt="Точки данных и линия предсказаний модели">
+                    <div class="carousel-caption"><p class="carousel-kicker">01 / Обучение на примерах</p><h2>От данных к открытиям</h2><p>Как алгоритмы находят закономерности и учатся предсказывать результат.</p><a class="btn btn-light" href="{% url 'blog' %}">Читать далее</a></div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'content/banner-vision.jpg' %}" width="1440" height="600" alt="Схема обнаружения объекта на изображении">
+                    <div class="carousel-caption"><p class="carousel-kicker">02 / Компьютерное зрение</p><h2>Увидеть и распознать</h2><p>Как компьютеры анализируют изображения и находят объекты в кадре.</p><a class="btn btn-light" href="{% url 'blog' %}">Читать далее</a></div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'content/banner-language.jpg' %}" width="1440" height="600" alt="Диалоговые сообщения как символ обработки языка">
+                    <div class="carousel-caption"><p class="carousel-kicker">03 / Обработка языка</p><h2>Понять смысл слов</h2><p>От машинного перевода до диалога: как ИИ работает с человеческим языком.</p><a class="btn btn-light" href="{% url 'blog' %}">Читать далее</a></div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Предыдущий слайд</span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Следующий слайд</span></button>
+        </div>
+        <button id="carousel-pause" class="carousel-pause" type="button" aria-pressed="false" aria-controls="myCarousel">Остановить слайды</button>
+    </section>
+    <section class="home-content container-xxl py-5" aria-labelledby="directions-title">
+        <div class="row mb-4 align-items-end">
+            <div class="col-lg-7"><p class="eyebrow">От основ к пониманию</p><h2 id="directions-title">Три направления ИИ</h2></div>
+            <div class="col-lg-5"><p class="text-secondary mb-0">Искусственный интеллект помогает компьютерным системам решать задачи, требующие человеческих способностей.</p></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4"><article class="card h-100"><div class="card-body p-4"><span class="direction-number">01 / ML</span><h3 class="h5 mt-4">Машинное обучение</h3><p class="text-secondary">Поиск закономерностей в данных и обучение на примерах вместо готовых правил.</p></div></article></div>
+            <div class="col-md-4"><article class="card h-100"><div class="card-body p-4"><span class="direction-number">02 / CV</span><h3 class="h5 mt-4">Компьютерное зрение</h3><p class="text-secondary">Распознавание объектов, анализ изображений и понимание происходящего в кадре.</p></div></article></div>
+            <div class="col-md-4"><article class="card h-100"><div class="card-body p-4"><span class="direction-number">03 / NLP</span><h3 class="h5 mt-4">Обработка языка</h3><p class="text-secondary">Работа с текстами: от перевода и поиска информации до диалога с человеком.</p></div></article></div>
+        </div>
+        <div class="row g-5 mt-2 align-items-center">
+            <div class="col-lg-7">
+                <h2 class="h4 mb-4">События, изменившие историю</h2>
+                <div class="table-responsive"><table class="table align-middle"><thead><tr><th scope="col">Год</th><th scope="col">Событие</th></tr></thead><tbody><tr><td>1997</td><td>Deep Blue побеждает Гарри Каспарова в шахматах</td></tr><tr><td>2016</td><td>AlphaGo побеждает чемпиона мира по игре го</td></tr></tbody></table></div>
+            </div>
+            <div class="col-lg-5"><blockquote class="home-quote">«Искусственный интеллект — это новый электрический ток».<cite>Эндрю Нг</cite></blockquote></div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+{% block footer %}
+<footer class="home-footer"><div class="container-xxl d-flex flex-wrap justify-content-between align-items-center gap-3 py-4"><span>Мир ИИ · Об искусственном интеллекте простыми словами</span><a href="{% url 'pool' %}">Обратная связь <span aria-hidden="true">↗</span></a></div></footer>
+{% endblock %}
+{% block page_scripts %}
+<script src="{% static 'scripts/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'scripts/home-carousel.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+{% block title %}Новая статья — Мир ИИ{% endblock %}
+{% block content %}
+<h1>Новая статья</h1>
+<p>Поделитесь материалом об искусственном интеллекте.</p>
+<form method="post" enctype="multipart/form-data" class="account-form post-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Опубликовать</button>
+</form>
+<a href="{% url 'blog' %}">Назад к блогу</a>
+{% endblock %}

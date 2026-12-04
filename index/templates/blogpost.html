@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+{% block title %}{{ post_1.title }} — Мир ИИ{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'blog' %}"><span aria-hidden="true">← </span>Назад</a>
+<article class="blog-article">
+    <header>
+        <time class="post-date" datetime="{{ post_1.posted|date:'c' }}">{{ post_1.posted|date:'j E Y' }}</time>
+        <h1>{{ post_1.title }}</h1>
+    </header>
+    {% if post_1.image %}<img class="post-image" src="{{ post_1.image.url }}" alt="Иллюстрация к статье «{{ post_1.title }}»">{% endif %}
+    <div class="article-content">{{ post_1.content|linebreaks }}</div>
+</article>
+<section class="comments-section" aria-labelledby="comments-title">
+    <h2 id="comments-title">Обсуждение</h2>
+    {% if user.is_authenticated %}
+    <form method="post" class="comment-form">
+        {% csrf_token %}
+        <h3>Добавить комментарий</h3>
+        {{ form.as_p }}
+        <button type="submit">Отправить комментарий</button>
+    </form>
+    {% else %}
+    <p class="comment-notice">Чтобы добавить комментарий, <a href="{% url 'login' %}?next={{ request.path|urlencode }}">войдите на сайт</a>.</p>
+    {% endif %}
+    <div class="comment-list">
+        {% for comment in comments %}
+        <article class="comment-card">
+            <header class="comment-meta">
+                <strong>{{ comment.author }}</strong>
+                <time datetime="{{ comment.date|date:'c' }}">{{ comment.date|date:'j E Y, H:i' }}</time>
+            </header>
+            <div class="comment-text">{{ comment.text|linebreaks }}</div>
+        </article>
+        {% empty %}
+        <p class="comments-empty">Комментариев пока нет. Начните обсуждение.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

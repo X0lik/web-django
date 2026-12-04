@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+{% load static %}
+{% block title %}Обратная связь{% endblock %}
+{% block content %}
+
+    <h1>Обратная связь</h1>
+    <p>Оставьте сообщение о сайте и материалах по искусственному интеллекту.</p>
+    {% if form != None %}
+    <form id="feedback-form" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button id="submit-button" type="submit">Отправить</button>
+    </form>
+
+    <script>
+        // Запоминаем исходные стили отдельно для каждого элемента.
+        var button = $('#submit-button');
+        var originalButtonColor = button.css('color');
+
+        function buttonMouseover() {
+            button.css('color', '#c3acee');
+        }
+
+        function buttonMouseout() {
+            button.css('color', originalButtonColor);
+        }
+
+        function fieldFocus() {
+            $(this).css('background-color', '#fff3cd');
+        }
+
+        function fieldBlur() {
+            $(this).css('background-color', $(this).data('original-background'));
+        }
+
+        button.on('mouseover', buttonMouseover);
+        button.on('mouseout', buttonMouseout);
+
+        $('#feedback-form input:not([type=hidden]):not([type=radio]):not([type=checkbox]), #feedback-form textarea, #feedback-form select').each(function () {
+            $(this).data('original-background', $(this).css('background-color'));
+        }).on('focus', fieldFocus).on('blur', fieldBlur);
+    </script>
+    {% else %}
+    <section class="link-block" aria-labelledby="thanks-title">
+        <h2 id="thanks-title">Спасибо за отзыв, {{ data.name }}!</h2>
+        <p role="status">Ваш отзыв принят. Вы отправили следующие данные:</p>
+        <dl>
+            <dt>Имя</dt><dd>{{ data.name }}</dd>
+            <dt>Электронная почта</dt><dd>{{ data.email|default:"Не указана" }}</dd>
+            <dt>Полезность материалов</dt><dd>{{ data.rating }} из 5</dd>
+            <dt>Оформление сайта</dt><dd>{{ data.design }}</dd>
+            <dt>Интересующее направление</dt><dd>{{ data.topic }}</dd>
+            <dt>Что понравилось</dt>
+            <dd>{% if data.liked %}{{ data.liked|join:", " }}{% else %}Не выбрано{% endif %}</dd>
+            <dt>Пожелания</dt><dd>{{ data.message|linebreaksbr }}</dd>
+        </dl>
+        <p><a href="{% url 'pool' %}">Оставить ещё один отзыв</a></p>
+    </section>
+    {% endif %}
+    <p><a href="{% url 'index' %}">Вернуться на главную страницу</a></p>
+
+{% endblock %}

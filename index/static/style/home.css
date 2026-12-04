@@ -1,0 +1,62 @@
+.home-page { background: #fff; }
+.home-header { border-bottom: 1px solid var(--border); background: #fff; }
+.home-brand { display: flex; align-items: center; padding: 22px 24px; background: #f0f2f6; }
+.home-brand a { color: var(--text); font-size: 24px; font-weight: 700; letter-spacing: -1px; white-space: nowrap; }
+.home-brand span { color: var(--accent); }
+.home-menu { display: flex; align-items: center; }
+.home-menu nav { display: flex; flex-wrap: wrap; width: 100%; padding: 18px 24px; gap: 18px; }
+.home-menu .nav-links { gap: 16px 26px; border: 0; padding: 0; }
+.home-menu .account-nav { margin-left: auto; }
+.home-menu a { text-decoration: none; }
+.home-menu a:hover { color: var(--accent); }
+.home-main { max-width: none; padding: 0; margin: 0; }
+.home-hero { background: #eaf0fc; border-bottom: 1px solid #dfe6f5; }
+.home-hero .container-xxl { padding-top: 64px !important; padding-bottom: 64px !important; }
+.home-page .eyebrow { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px; }
+.home-hero h1 { font-weight: 650; line-height: 1.1; letter-spacing: -.045em; }
+.home-hero .lead { max-width: 600px; color: #536078; font-size: 18px; line-height: 1.75; }
+.home-page .btn-primary { --bs-btn-bg: #435dcc; --bs-btn-border-color: #435dcc; --bs-btn-hover-bg: #354cab; --bs-btn-hover-border-color: #354cab; }
+.home-page .btn-outline-secondary { --bs-btn-color: #39445b; --bs-btn-border-color: #b6c1d9; }
+.home-page .hero-image { width: 100%; height: auto; margin: 0; border-radius: 12px; }
+.home-content h2 { margin-top: 0; }
+.home-page .card { border-color: var(--border); border-radius: 10px; background: #fafbfc; }
+.direction-number { color: var(--accent); font-size: 12px; letter-spacing: .08em; }
+.home-page .card p { font-size: 15px; line-height: 1.7; margin-bottom: 0; }
+.home-page .table { font-size: 14px; border-color: var(--border); }
+.home-page .table th { background: #f7f8fa; }
+.home-quote { margin: 0; font-size: 21px; line-height: 1.6; color: #536078; }
+.home-quote cite { display: block; margin-top: 14px; font-size: 13px; font-style: normal; }
+.home-footer { background: #f0f2f6; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+@media (max-width: 1199px) {
+    .home-brand { padding: 16px 24px; }
+    .home-menu .account-nav { justify-self: auto; }
+}
+@media (max-width: 640px) {
+    .home-menu nav { padding: 18px 12px; }
+    .home-menu .nav-links { gap: 14px 22px; }
+    .home-menu .account-nav { width: 100%; margin-left: 0; padding-top: 14px; border-top: 1px solid var(--border); }
+    .home-hero .container-xxl { padding-top: 40px !important; padding-bottom: 40px !important; }
+    .home-hero h1 { font-size: 36px; }
+}
+.home-page .container-xxl { padding-left: 28px; padding-right: 28px; }
+.home-menu, .home-menu nav, .home-menu .nav-links { min-width: 0; }
+@media (max-width: 640px) {
+    .home-page .container-xxl { padding-left: 24px; padding-right: 24px; }
+}
+.home-carousel { overflow: hidden; border-radius: 12px; background: #18243d; }
+.home-carousel .carousel-item > img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+.home-carousel .carousel-caption { left: 9%; right: 48%; top: 50%; bottom: auto; transform: translateY(-50%); text-align: left; }
+.home-carousel .carousel-caption h2 { margin: 0 0 16px; font-size: clamp(24px, 3vw, 38px); color: #fff; }
+.home-carousel .carousel-caption p { color: #dae3fa; font-size: 16px; }
+.home-carousel .carousel-caption .carousel-kicker { color: #a6bbff; font-size: 12px; letter-spacing: .08em; }
+.home-carousel .carousel-control-prev, .home-carousel .carousel-control-next { width: 7%; border: 0; border-radius: 0; background: transparent; padding: 0; }
+.home-carousel .carousel-control-prev:hover, .home-carousel .carousel-control-next:hover { background: transparent; }
+.home-carousel .carousel-indicators button { border-radius: 0; padding: 0; }
+.carousel-pause { margin-top: 12px; padding: 6px 12px; background: transparent; color: var(--muted); border: 1px solid var(--border); font-size: 12px; }
+.carousel-pause:hover { background: #f0f2f6; color: var(--text); }
+@media (max-width: 767px) {
+    .home-carousel .carousel-item > img { height: 440px; object-fit: cover; object-position: left; }
+    .home-carousel .carousel-caption { left: 12%; right: 12%; }
+    .home-carousel .carousel-caption h2 { font-size: 28px; }
+    .home-carousel .carousel-control-prev, .home-carousel .carousel-control-next { width: 10%; }
+}
